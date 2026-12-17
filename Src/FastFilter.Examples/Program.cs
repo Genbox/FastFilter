@@ -22,8 +22,8 @@ internal static class Program
 
         Console.WriteLine($"{size:N0} keys, {trials:N0} absent-key queries (random seed: 42)");
         Console.WriteLine();
-        Console.WriteLine($"{"Filter",-20} {"Memory (bytes)",15} {"False positives",16} {"Bits/key",10} {"Efficiency",12} {"ns/query (approx)",12}");
-        Console.WriteLine(new string('-', 90));
+        Console.WriteLine($"{"Filter",-20} {"Memory (bytes)",15} {"False positives",16} {"Bits/key",10} {"Efficiency",12} {"ns/query (approx)",17}");
+        Console.WriteLine(new string('-', 95));
 
         PrintStatistics(new BloomFilter<int>(data, Hash), size, queries);
         PrintStatistics(new BinaryFuse8Filter<int>(data, Hash), size, queries);
@@ -69,9 +69,11 @@ internal static class Program
         double nanosecondsPerQuery = elapsedNanoseconds / queryCount;
         double falsePositiveRate = matches / queryCount;
         double bitsPerEntry = (memory * 8.0) / size;
-        double efficiency = bitsPerEntry / -Math.Log2(falsePositiveRate);
 
-        Console.WriteLine($"{filter,-20} {memory,15:N0} {falsePositiveRate,16:P4} {bitsPerEntry,10:F3} {efficiency,12:F3} {nanosecondsPerQuery,12:F2}");
+        // -log2(0) is infinite, so the ratio is undefined when no false positives were observed.
+        string efficiency = matches == 0 ? "n/a" : $"{bitsPerEntry / -Math.Log2(falsePositiveRate):F3}";
+
+        Console.WriteLine($"{filter,-20} {memory,15:N0} {falsePositiveRate,16:P4} {bitsPerEntry,10:F3} {efficiency,12} {nanosecondsPerQuery,17:F2}");
     }
 
     private static int CountMatches(ImmutableFilter<int> filter, ReadOnlySpan<int> queries)
