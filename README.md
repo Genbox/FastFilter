@@ -1,7 +1,7 @@
 # FastFilter
 
 [![NuGet](https://img.shields.io/nuget/v/Genbox.FastFilter.svg?style=flat-square&label=nuget)](https://www.nuget.org/packages/Genbox.FastFilter/)
-[![License: MIT AND Apache-2.0](https://img.shields.io/badge/license-MIT%20AND%20Apache--2.0-blue)](THIRD-PARTY-NOTICES.txt)
+[![License: MIT AND Apache-2.0](https://img.shields.io/badge/license-MIT%20AND%20Apache--2.0-blue)](https://github.com/Genbox/FastFilter/blob/main/THIRD-PARTY-NOTICES.txt)
 
 ### Description
 
@@ -11,19 +11,19 @@ A C# library of high-performance approximate membership filters. Test whether a 
 
 Supports the following algorithms:
 
-| Algorithm              | Public type             | Immutable | License                               | Authors                                                                     | Scientific paper                                                                                                                |
-|------------------------|-------------------------|:---------:|---------------------------------------|-----------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------|
-| Bloom                  | `BloomFilter<T>`        |    No     | [Apache-2.0](LICENSES/Apache-2.0.txt) | Burton H. Bloom                                                             | [Space/time trade-offs in hash coding with allowable errors](https://doi.org/10.1145/362686.362692)                             |
-| Register Blocked Bloom | `BlockedBloomFilter<T>` |    No     | [Apache-2.0](LICENSES/Apache-2.0.txt) | Harald Lang, Thomas Neumann, Alfons Kemper, Peter Boncz                     | [Performance-Optimal Filtering: Bloom Overtakes Cuckoo at High Throughput](https://www.vldb.org/pvldb/vol12/p502-lang.pdf)      |
-| Binary Fuse, 8-bit     | `BinaryFuse8Filter<T>`  |    Yes    | [Apache-2.0](LICENSES/Apache-2.0.txt) | Thomas Mueller Graf, Daniel Lemire                                          | [Binary Fuse Filters: Fast and Smaller Than Xor Filters](https://arxiv.org/abs/2201.01174)                                      |
-| Binary Fuse, 16-bit    | `BinaryFuse16Filter<T>` |    Yes    | [Apache-2.0](LICENSES/Apache-2.0.txt) | Thomas Mueller Graf, Daniel Lemire                                          | [Binary Fuse Filters: Fast and Smaller Than Xor Filters](https://arxiv.org/abs/2201.01174)                                      |
-| XOR8                   | `Xor8Filter<T>`         |    Yes    | [Apache-2.0](LICENSES/Apache-2.0.txt) | Thomas Mueller Graf, Daniel Lemire                                          | [Xor Filters: Faster and Smaller Than Bloom and Cuckoo Filters](https://arxiv.org/abs/1912.08258)                               |
-| Ribbon8                | `Ribbon8Filter<T>`      |    Yes    | [Apache-2.0](LICENSES/Apache-2.0.txt) | Peter C. Dillinger, Stefan Walzer                                           | [Ribbon filter: practically smaller than Bloom and Xor](https://arxiv.org/abs/2103.02515)                                       |
-| BuRR8                  | `Burr8Filter<T>`        |    Yes    | [Apache-2.0](LICENSES/Apache-2.0.txt) | Peter C. Dillinger, Lorenz Hübschle-Schneider, Peter Sanders, Stefan Walzer | [Fast Succinct Retrieval and Approximate Membership using Ribbon](https://arxiv.org/abs/2109.01892)                             |
-| ZOR8                   | `Zor8Filter<T>`         |    Yes    | [MIT](LICENSE.txt)                    | Antoine Limasset                                                            | [ZOR filters: fast and smaller than fuse filters](https://arxiv.org/abs/2602.03525)                                             |
-| VFilter                | `VFilter<T>`            |    Yes    | [MIT](LICENSES/sux-MIT.txt)           | Sebastiano Vigna                                                            | [ε-Cost Sharding: Scaling Hypergraph-Based Static Functions and Filters to Trillions of Keys](https://arxiv.org/abs/2503.18397) |
+| Algorithm              | Public type             | Immutable | License                                                                              | Authors                                                                     | Scientific paper                                                                                                                |
+|------------------------|-------------------------|:---------:|--------------------------------------------------------------------------------------|-----------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------|
+| Bloom                  | `BloomFilter<T>`        |    No     | [Apache-2.0](https://github.com/Genbox/FastFilter/blob/main/LICENSES/Apache-2.0.txt) | Burton H. Bloom                                                             | [Space/time trade-offs in hash coding with allowable errors](https://doi.org/10.1145/362686.362692)                             |
+| Register Blocked Bloom | `BlockedBloomFilter<T>` |    No     | [Apache-2.0](https://github.com/Genbox/FastFilter/blob/main/LICENSES/Apache-2.0.txt) | Harald Lang, Thomas Neumann, Alfons Kemper, Peter Boncz                     | [Performance-Optimal Filtering: Bloom Overtakes Cuckoo at High Throughput](https://www.vldb.org/pvldb/vol12/p502-lang.pdf)      |
+| Binary Fuse, 8-bit     | `BinaryFuse8Filter<T>`  |    Yes    | [Apache-2.0](https://github.com/Genbox/FastFilter/blob/main/LICENSES/Apache-2.0.txt) | Thomas Mueller Graf, Daniel Lemire                                          | [Binary Fuse Filters: Fast and Smaller Than Xor Filters](https://arxiv.org/abs/2201.01174)                                      |
+| Binary Fuse, 16-bit    | `BinaryFuse16Filter<T>` |    Yes    | [Apache-2.0](https://github.com/Genbox/FastFilter/blob/main/LICENSES/Apache-2.0.txt) | Thomas Mueller Graf, Daniel Lemire                                          | [Binary Fuse Filters: Fast and Smaller Than Xor Filters](https://arxiv.org/abs/2201.01174)                                      |
+| XOR8                   | `Xor8Filter<T>`         |    Yes    | [Apache-2.0](https://github.com/Genbox/FastFilter/blob/main/LICENSES/Apache-2.0.txt) | Thomas Mueller Graf, Daniel Lemire                                          | [Xor Filters: Faster and Smaller Than Bloom and Cuckoo Filters](https://arxiv.org/abs/1912.08258)                               |
+| Ribbon8                | `Ribbon8Filter<T>`      |    Yes    | [Apache-2.0](https://github.com/Genbox/FastFilter/blob/main/LICENSES/Apache-2.0.txt) | Peter C. Dillinger, Stefan Walzer                                           | [Ribbon filter: practically smaller than Bloom and Xor](https://arxiv.org/abs/2103.02515)                                       |
+| BuRR8                  | `Burr8Filter<T>`        |    Yes    | [Apache-2.0](https://github.com/Genbox/FastFilter/blob/main/LICENSES/Apache-2.0.txt) | Peter C. Dillinger, Lorenz Hübschle-Schneider, Peter Sanders, Stefan Walzer | [Fast Succinct Retrieval and Approximate Membership using Ribbon](https://arxiv.org/abs/2109.01892)                             |
+| ZOR8                   | `Zor8Filter<T>`         |    Yes    | [MIT](https://github.com/Genbox/FastFilter/blob/main/LICENSE.txt)                    | Antoine Limasset                                                            | [ZOR filters: fast and smaller than fuse filters](https://arxiv.org/abs/2602.03525)                                             |
+| VFilter                | `VFilter<T>`            |    Yes    | [MIT](https://github.com/Genbox/FastFilter/blob/main/LICENSES/sux-MIT.txt)           | Sebastiano Vigna                                                            | [ε-Cost Sharding: Scaling Hypergraph-Based Static Functions and Filters to Trillions of Keys](https://arxiv.org/abs/2503.18397) |
 
-Authors refer to the linked papers. Licenses refer to the filter implementations used here, including their underlying adapted code; implementation credits and modifications are recorded in [third-party notices](THIRD-PARTY-NOTICES.txt). ZOR is an independent MIT implementation of the published algorithm.
+Authors refer to the linked papers. Licenses refer to the filter implementations used here, including their underlying adapted code; implementation credits and modifications are recorded in [third-party notices](https://github.com/Genbox/FastFilter/blob/main/THIRD-PARTY-NOTICES.txt). ZOR is an independent MIT implementation of the published algorithm.
 
 All filters accept a required `Func<T, ulong> hash`. Construction seeds are managed internally.
 
@@ -87,7 +87,7 @@ For Bloom and Blocked Bloom, increasing `bitsPerKey` uses more memory to reduce 
 
 The research filters use 8-bit fingerprints, with a nominal false-positive probability of approximately 0.39%. Complete ZOR also checks a 16-bit remainder when present, giving approximately 1/256 + 1/65536. Actual rates depend on hashing and workload.
 
-`GetMemoryUsage()` estimates retained filter storage in bytes. It is not a measurement of total managed heap usage or peak construction memory. See the static filter guide for the research filters' accounting details.
+`GetMemoryUsage()` estimates retained filter storage in bytes. It is not a measurement of total managed heap usage or peak construction memory.
 
 #### What are the hashing requirements?
 
@@ -97,17 +97,19 @@ If the hash function needs a seed, capture that seed in the delegate and keep it
 
 ### Data structure stats
 
+The `FastFilter.Examples` project produces these numbers from 1,000,000 keys and 1,000,000 absent-key queries (random seed 42).
+
 | Filter             | Estimated memory (bytes) | False positives | Bits per entry | Efficiency ratio |
 |--------------------|-------------------------:|----------------:|---------------:|-----------------:|
-| BloomFilter        |                1,000,008 |        2.15160% |       8.000064 |           1.4445 |
-| BinaryFuse8Filter  |                1,130,504 |        0.39840% |       9.044032 |           1.1345 |
-| BinaryFuse16Filter |                2,261,000 |        0.00110% |      18.088000 |           1.0981 |
-| BlockedBloomFilter |                1,250,072 |        3.80040% |      10.000576 |           2.1198 |
-| Xor8Filter         |                1,230,045 |        0.38070% |       9.840360 |           1.2244 |
-| Ribbon8Filter      |                1,100,144 |        0.39170% |       8.801152 |           1.1007 |
-| Burr8Filter        |                1,031,644 |        0.39750% |       8.253152 |           1.0349 |
-| Zor8Filter         |                1,190,444 |        0.38760% |       9.523552 |           1.1888 |
-| VFilter            |                1,280,040 |        0.38930% |      10.240320 |           1.2793 |
+| BloomFilter        |                1,000,008 |         2.1658% |          8.000 |            1.447 |
+| BinaryFuse8Filter  |                1,130,504 |         0.3902% |          9.044 |            1.130 |
+| BinaryFuse16Filter |                2,261,000 |         0.0011% |         18.088 |            1.098 |
+| BlockedBloomFilter |                1,250,072 |         3.7886% |         10.001 |            2.118 |
+| Xor8Filter         |                1,230,045 |         0.3960% |          9.840 |            1.233 |
+| Ribbon8Filter      |                1,100,144 |         0.3896% |          8.801 |            1.100 |
+| Burr8Filter        |                1,031,702 |         0.3873% |          8.254 |            1.030 |
+| Zor8Filter         |                1,159,724 |         0.3824% |          9.278 |            1.155 |
+| VFilter            |                1,312,808 |         0.3870% |         10.502 |            1.311 |
 
 Memory is the filter's `GetMemoryUsage()` estimate. The **efficiency ratio** compares the actual bits per entry with the theoretical minimum needed for the observed false-positive rate:
 
@@ -119,9 +121,9 @@ Space overhead (%) = (efficiency ratio - 1) * 100
 
 Here, `p` is the false-positive rate expressed as a fraction, so `0.39%` becomes `0.0039`. For example, a rate of `1/256` (approximately `0.3906%`) requires a theoretical minimum of 8 bits per entry. A filter using 9 bits per entry has a ratio of `9 / 8 = 1.125`, or **12.5% space overhead** above that minimum.
 
-For example, the `Burr8Filter` ratio of `1.0349` in the table means approximately **3.49% extra space** above the minimum for its observed false-positive rate. It does not mean 3.49% false positives.
+For example, the `Burr8Filter` ratio of `1.030` in the table means approximately **3.0% extra space** above the minimum for its observed false-positive rate. It does not mean 3.0% false positives.
 
-A ratio of `1.0` corresponds to the theoretical minimum, `1.1` means 10% extra space, and `2.0` means twice the minimum space. **Lower is better for space efficiency.** The ratio does not measure lookup or construction speed. Because the example uses estimated memory and a sampled false-positive rate, its reported ratios are approximate and vary between runs.
+A ratio of `1.0` corresponds to the theoretical minimum, `1.1` means 10% extra space, and `2.0` means twice the minimum space. **Lower is better for space efficiency.** The ratio does not measure lookup or construction speed. Because the example uses estimated memory and a sampled false-positive rate, its reported ratios are approximate.
 
 ### Benchmarks
 
@@ -159,4 +161,4 @@ dotnet Build.cs -- benchmark
 
 ### License
 
-FastFilter combines [MIT-licensed original code](LICENSE.txt) with Apache-2.0 and MIT third-party adaptations. The package license expression is `MIT AND Apache-2.0`. See [third-party notices](THIRD-PARTY-NOTICES.txt) for component attribution and [LICENSES](LICENSES) for the bundled upstream license texts.
+FastFilter combines [MIT-licensed original code](https://github.com/Genbox/FastFilter/blob/main/LICENSE.txt) with Apache-2.0 and MIT third-party adaptations. The package license expression is `MIT AND Apache-2.0`. See [third-party notices](https://github.com/Genbox/FastFilter/blob/main/THIRD-PARTY-NOTICES.txt) for component attribution and [LICENSES](https://github.com/Genbox/FastFilter/tree/main/LICENSES) for the bundled upstream license texts.
