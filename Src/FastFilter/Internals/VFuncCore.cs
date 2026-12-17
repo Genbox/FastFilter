@@ -144,7 +144,7 @@ internal sealed class VFuncCore
         return Read(offset + first) ^ Read(offset + second) ^ Read(offset + third);
     }
 
-    internal uint GetMemoryUsage() => checked((uint)(((long)Data.Length * 8) + ((long)ShardSeeds.Length * 8) + 40));
+    internal ulong GetMemoryUsage() => ((ulong)Data.Length * 8) + ((ulong)ShardSeeds.Length * 8) + 40;
 
     private int Shard(ulong key) => (int)(Mix(key ^ Seed ^ 0xa0761d6478bd642fUL) & (ulong)(ShardCount - 1));
 

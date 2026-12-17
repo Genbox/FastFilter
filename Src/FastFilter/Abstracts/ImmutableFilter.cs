@@ -12,5 +12,5 @@ public interface ImmutableFilter<in T> where T : notnull
     bool Contains(T key);
 
     /// <summary>Returns the estimated memory usage in bytes.</summary>
-    uint GetMemoryUsage();
+    ulong GetMemoryUsage();
 }

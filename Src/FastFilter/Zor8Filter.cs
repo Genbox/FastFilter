@@ -33,7 +33,7 @@ public sealed class Zor8Filter<T> : ImmutableFilter<T> where T : notnull
     }
 
     /// <summary>Returns stored payload and scalar bytes, excluding managed headers and the hash delegate.</summary>
-    public uint GetMemoryUsage() => checked(_main.MemoryUsage + _remainder.MemoryUsage + 4);
+    public ulong GetMemoryUsage() => _main.MemoryUsage + _remainder.MemoryUsage + 4;
 
     /// <inheritdoc />
     public override string ToString() => "Zor8Filter";

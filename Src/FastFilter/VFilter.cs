@@ -33,7 +33,7 @@ public sealed class VFilter<T> : ImmutableFilter<T> where T : notnull
     }
 
     /// <summary>Returns stored payload and scalar bytes, excluding managed headers and the hash delegate.</summary>
-    public uint GetMemoryUsage() => _core.GetMemoryUsage();
+    public ulong GetMemoryUsage() => _core.GetMemoryUsage();
 
     /// <inheritdoc />
     public override string ToString() => "VFilter";

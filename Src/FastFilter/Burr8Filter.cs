@@ -26,7 +26,7 @@ public sealed class Burr8Filter<T> : ImmutableFilter<T> where T : notnull
     public bool Contains(T key) => _layer.Contains(_hash(key));
 
     /// <summary>Returns stored payload and scalar bytes, excluding managed headers and the hash delegate.</summary>
-    public uint GetMemoryUsage() => _layer.MemoryUsage;
+    public ulong GetMemoryUsage() => _layer.MemoryUsage;
 
     /// <inheritdoc />
     public override string ToString() => "Burr8Filter";

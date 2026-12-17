@@ -92,7 +92,9 @@ public class BlockedBloomFilter<T> : IFilter<T> where T : notnull
     }
 
     /// <inheritdoc />
-    public uint GetMemoryUsage() => (_arrayLength * sizeof(ulong)) + (uint)Unsafe.SizeOf<BlockedBloomFilter<T>>();
+    public ulong GetMemoryUsage() => GetMemoryUsage(_arrayLength);
+
+    internal static ulong GetMemoryUsage(uint arrayLength) => ((ulong)arrayLength * sizeof(ulong)) + (uint)Unsafe.SizeOf<BlockedBloomFilter<T>>();
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static ulong GetMask(ulong hash) => (1UL << (int)hash) | (1UL << (int)(hash >> 8));

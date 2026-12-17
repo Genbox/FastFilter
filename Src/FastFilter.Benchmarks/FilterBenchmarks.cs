@@ -81,7 +81,7 @@ public class FilterBenchmarks
         private readonly HashSet<T> _set = new HashSet<T>(values);
 
         public bool Contains(T item) => _set.Contains(item);
-        public uint GetMemoryUsage() => throw new NotSupportedException();
+        public ulong GetMemoryUsage() => throw new NotSupportedException();
         public override string ToString() => "HashSetFilter";
     }
 }

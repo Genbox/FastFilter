@@ -53,7 +53,7 @@ internal static class Program
 
     private static void PrintStatistics(ImmutableFilter<int> filter, int size, ReadOnlySpan<int> queries)
     {
-        uint memory = filter.GetMemoryUsage();
+        ulong memory = filter.GetMemoryUsage();
         const int measuredPasses = 5;
         for (int pass = 0; pass < 3; pass++)
             CountMatches(filter, queries);

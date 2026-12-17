@@ -81,7 +81,7 @@ public class BinaryFuseFilter<T, T2> : ImmutableFilter<T> where T : notnull wher
     }
 
     /// <inheritdoc />
-    public uint GetMemoryUsage() => (_arrayLength * (uint)Unsafe.SizeOf<T2>()) + (uint)Unsafe.SizeOf<BinaryFuseFilter<T, T2>>();
+    public ulong GetMemoryUsage() => ((ulong)_arrayLength * (uint)Unsafe.SizeOf<T2>()) + (uint)Unsafe.SizeOf<BinaryFuseFilter<T, T2>>();
 
     /// <inheritdoc />
     public bool Contains(T key)

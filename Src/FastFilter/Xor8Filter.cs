@@ -65,7 +65,7 @@ public sealed class Xor8Filter<T> : ImmutableFilter<T> where T : notnull
     }
 
     /// <summary>Returns the fingerprint payload and scalar fields, excluding managed object headers and the hash delegate.</summary>
-    public uint GetMemoryUsage() => checked((uint)_data.Length + 12);
+    public ulong GetMemoryUsage() => (ulong)_data.Length + 12;
 
     private int Position(ulong hash, int part) => (part * _blockLength) + StaticFilterHash.Reduce(BitOperations.RotateLeft(hash, part * 21), _blockLength);
 

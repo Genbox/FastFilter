@@ -72,7 +72,7 @@ internal sealed class RibbonLayer
     }
 
     internal int BumpedCount { get; }
-    internal uint MemoryUsage => checked((uint)(_data.Length + _thresholds.Length + 16) + (_next?.MemoryUsage ?? 0));
+    internal ulong MemoryUsage => (ulong)_data.Length + (ulong)_thresholds.Length + 16 + (_next?.MemoryUsage ?? 0);
 
     internal bool Contains(ulong signature)
     {

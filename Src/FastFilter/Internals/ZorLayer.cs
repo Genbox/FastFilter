@@ -35,7 +35,7 @@ internal sealed class ZorLayer
         throw new InvalidOperationException("Could not peel the ZOR remainder in 128 attempts.");
     }
 
-    internal uint MemoryUsage => checked((uint)_data.Length + 20);
+    internal ulong MemoryUsage => (ulong)_data.Length + 20;
 
     internal bool Contains(ulong signature)
     {

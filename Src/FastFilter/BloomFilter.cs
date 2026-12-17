@@ -106,7 +106,9 @@ public class BloomFilter<T> : IFilter<T> where T : notnull
     }
 
     /// <inheritdoc />
-    public uint GetMemoryUsage() => (_arrayLength * sizeof(ulong)) + (uint)Unsafe.SizeOf<BloomFilter<T>>();
+    public ulong GetMemoryUsage() => GetMemoryUsage(_arrayLength);
+
+    internal static ulong GetMemoryUsage(uint arrayLength) => ((ulong)arrayLength * sizeof(ulong)) + (uint)Unsafe.SizeOf<BloomFilter<T>>();
 
     /// <inheritdoc />
     public override string ToString() => "BloomFilter";
