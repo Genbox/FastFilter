@@ -46,13 +46,13 @@ public class BloomFilter<T> : IFilter<T> where T : notnull
     /// <param name="capacity">The expected number of keys.</param>
     /// <param name="hash">A well-distributed 64-bit hash function that remains stable for the filter's lifetime.</param>
     /// <param name="bitsPerKey">The number of bits to allocate per key.</param>
-    public BloomFilter(int capacity, Func<T, ulong> hash, uint bitsPerKey = 8)
+    public BloomFilter(int capacity, Func<T, ulong> hash, int bitsPerKey = 8)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(capacity);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(bitsPerKey);
 
         _k = GetBestK(bitsPerKey);
-        ulong bitCount = (ulong)capacity * bitsPerKey;
+        ulong bitCount = (ulong)capacity * (ulong)bitsPerKey;
         ulong arrayLength = (bitCount + 63) / 64;
         ArgumentOutOfRangeException.ThrowIfGreaterThan(arrayLength, (ulong)Array.MaxLength, nameof(capacity));
         _arrayLength = (uint)arrayLength;
@@ -66,7 +66,7 @@ public class BloomFilter<T> : IFilter<T> where T : notnull
     /// <param name="data">The keys to add.</param>
     /// <param name="hash">A well-distributed 64-bit hash function that remains stable for the filter's lifetime.</param>
     /// <param name="bitsPerKey">The number of bits to allocate per key.</param>
-    public BloomFilter(ReadOnlySpan<T> data, Func<T, ulong> hash, uint bitsPerKey = 8) : this(data.Length, hash, bitsPerKey)
+    public BloomFilter(ReadOnlySpan<T> data, Func<T, ulong> hash, int bitsPerKey = 8) : this(data.Length, hash, bitsPerKey)
     {
         foreach (ref readonly T item in data)
             Add(item);
@@ -113,12 +113,12 @@ public class BloomFilter<T> : IFilter<T> where T : notnull
     /// <inheritdoc />
     public override string ToString() => "BloomFilter";
 
-    private static byte GetBestK(uint bitsPerItem)
+    private static byte GetBestK(int bitsPerKey)
     {
-        double bestK = Math.Round(bitsPerItem * Math.Log(2), MidpointRounding.AwayFromZero);
+        double bestK = Math.Round(bitsPerKey * Math.Log(2), MidpointRounding.AwayFromZero);
 
         // DPR-029: prevent the probe count from wrapping the backing byte to zero.
-        ArgumentOutOfRangeException.ThrowIfGreaterThan(bestK, byte.MaxValue, nameof(bitsPerItem));
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(bestK, byte.MaxValue, nameof(bitsPerKey));
         return (byte)Math.Max(1, (int)bestK);
     }
 
