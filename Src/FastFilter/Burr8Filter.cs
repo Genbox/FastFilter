@@ -20,7 +20,7 @@ public sealed class Burr8Filter<T> : ImmutableFilter<T> where T : notnull
     }
 
     /// <summary>Gets the number of keys routed from the first ribbon into subsequent layers.</summary>
-    public int BumpedCount => _layer.BumpedCount;
+    internal int BumpedCount => _layer.BumpedCount;
 
     /// <inheritdoc />
     public bool Contains(T key) => _layer.Contains(_hash(key));

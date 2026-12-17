@@ -23,7 +23,7 @@ public sealed class Zor8Filter<T> : ImmutableFilter<T> where T : notnull
     }
 
     /// <summary>Gets the number of keys represented in the remainder layer.</summary>
-    public int RemainderCount { get; }
+    internal int RemainderCount { get; }
 
     /// <inheritdoc />
     public bool Contains(T key)
