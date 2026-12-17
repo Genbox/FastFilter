@@ -18,6 +18,7 @@
 // Adapted from FastFilter/fastfilter_cpp (src/bloom/bloom.h).
 // Modified: C# port with managed arrays, generic keys, seeded hashing, and checked sizing.
 
+using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using Genbox.FastFilter.Abstracts;
@@ -46,6 +47,7 @@ public class BloomFilter<T> : IFilter<T> where T : notnull
     /// <param name="capacity">The expected number of keys.</param>
     /// <param name="hash">A well-distributed 64-bit hash function that remains stable for the filter's lifetime.</param>
     /// <param name="bitsPerKey">The number of bits to allocate per key.</param>
+    [SuppressMessage("ApiDesign", "RS0026:Do not add multiple public overloads with optional parameters", Justification = "The capacity and data constructors differ in their first parameter, so the optional bitsPerKey never makes a call ambiguous.")]
     public BloomFilter(int capacity, Func<T, ulong> hash, int bitsPerKey = 8)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(capacity);
@@ -66,6 +68,7 @@ public class BloomFilter<T> : IFilter<T> where T : notnull
     /// <param name="data">The keys to add.</param>
     /// <param name="hash">A well-distributed 64-bit hash function that remains stable for the filter's lifetime.</param>
     /// <param name="bitsPerKey">The number of bits to allocate per key.</param>
+    [SuppressMessage("ApiDesign", "RS0026:Do not add multiple public overloads with optional parameters", Justification = "The capacity and data constructors differ in their first parameter, so the optional bitsPerKey never makes a call ambiguous.")]
     public BloomFilter(ReadOnlySpan<T> data, Func<T, ulong> hash, int bitsPerKey = 8) : this(data.Length, hash, bitsPerKey)
     {
         foreach (ref readonly T item in data)

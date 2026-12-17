@@ -148,6 +148,15 @@ A ratio of `1.0` corresponds to the theoretical minimum, `1.1` means 10% extra s
 | 100,000 | VFilter            |         8.80 |        8.70 |            7.1972 |                      15.0309 |
 | 100,000 | HashSetFilter      |         4.34 |        3.89 |            1.0603 |                       2.0722 |
 
+### Building
+
+```powershell
+dotnet Build.cs -- build
+dotnet Build.cs -- test
+dotnet Build.cs -- pack
+dotnet Build.cs -- benchmark
+```
+
 ### License
 
 FastFilter combines [MIT-licensed original code](LICENSE.txt) with Apache-2.0 and MIT third-party adaptations. The package license expression is `MIT AND Apache-2.0`. See [third-party notices](THIRD-PARTY-NOTICES.txt) for component attribution and [LICENSES](LICENSES) for the bundled upstream license texts.

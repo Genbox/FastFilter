@@ -1,11 +1,13 @@
-<Project Sdk="Microsoft.NET.Sdk">
-
-  <Import Project="../../Imports/Library.props" />
+<Project Sdk="Genbox.Sdk.Library">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
+    <!-- Hash mixing and construction counters rely on wraparound. -->
     <CheckForOverflowUnderflow>false</CheckForOverflowUnderflow>
+    <IsAotCompatible>true</IsAotCompatible>
     <PackageLicenseExpression>MIT AND Apache-2.0</PackageLicenseExpression>
+    <Description>High-performance approximate membership filters for .NET: Bloom, blocked Bloom, binary fuse, XOR, Ribbon, BuRR, ZOR and VFilter.</Description>
+    <PackageTags>bloom-filter;xor-filter;binary-fuse-filter;ribbon-filter;approximate-membership;probabilistic</PackageTags>
   </PropertyGroup>
 
   <ItemGroup>
@@ -13,4 +15,5 @@
     <None Include="../../THIRD-PARTY-NOTICES.txt" Pack="true" Visible="false" PackagePath="" />
     <None Include="../../LICENSES/*.txt" Pack="true" Visible="false" PackagePath="LICENSES" />
   </ItemGroup>
+
 </Project>

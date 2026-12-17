@@ -1,0 +1,54 @@
+#nullable enable
+Genbox.FastFilter.Abstracts.IFilter<T>
+Genbox.FastFilter.Abstracts.IFilter<T>.Add(T key) -> void
+Genbox.FastFilter.Abstracts.ImmutableFilter<T>
+Genbox.FastFilter.Abstracts.ImmutableFilter<T>.Contains(T key) -> bool
+Genbox.FastFilter.Abstracts.ImmutableFilter<T>.GetMemoryUsage() -> ulong
+Genbox.FastFilter.BinaryFuse16Filter<T>
+Genbox.FastFilter.BinaryFuse16Filter<T>.BinaryFuse16Filter(System.ReadOnlySpan<T> data, System.Func<T, ulong>! hash) -> void
+Genbox.FastFilter.BinaryFuse8Filter<T>
+Genbox.FastFilter.BinaryFuse8Filter<T>.BinaryFuse8Filter(System.ReadOnlySpan<T> data, System.Func<T, ulong>! hash) -> void
+Genbox.FastFilter.BinaryFuseFilter<T, T2>
+Genbox.FastFilter.BinaryFuseFilter<T, T2>.BinaryFuseFilter(System.ReadOnlySpan<T> data, System.Func<T, ulong>! hash) -> void
+Genbox.FastFilter.BinaryFuseFilter<T, T2>.Contains(T key) -> bool
+Genbox.FastFilter.BinaryFuseFilter<T, T2>.GetMemoryUsage() -> ulong
+Genbox.FastFilter.BlockedBloomFilter<T>
+Genbox.FastFilter.BlockedBloomFilter<T>.Add(T key) -> void
+Genbox.FastFilter.BlockedBloomFilter<T>.BlockedBloomFilter(System.ReadOnlySpan<T> data, System.Func<T, ulong>! hash, int bitsPerKey = 10) -> void
+Genbox.FastFilter.BlockedBloomFilter<T>.BlockedBloomFilter(int capacity, System.Func<T, ulong>! hash, int bitsPerKey = 10) -> void
+Genbox.FastFilter.BlockedBloomFilter<T>.Contains(T key) -> bool
+Genbox.FastFilter.BlockedBloomFilter<T>.GetMemoryUsage() -> ulong
+Genbox.FastFilter.BloomFilter<T>
+Genbox.FastFilter.BloomFilter<T>.Add(T key) -> void
+Genbox.FastFilter.BloomFilter<T>.BloomFilter(System.ReadOnlySpan<T> data, System.Func<T, ulong>! hash, int bitsPerKey = 8) -> void
+Genbox.FastFilter.BloomFilter<T>.BloomFilter(int capacity, System.Func<T, ulong>! hash, int bitsPerKey = 8) -> void
+Genbox.FastFilter.BloomFilter<T>.Contains(T key) -> bool
+Genbox.FastFilter.BloomFilter<T>.GetMemoryUsage() -> ulong
+Genbox.FastFilter.Burr8Filter<T>
+Genbox.FastFilter.Burr8Filter<T>.Burr8Filter(System.ReadOnlySpan<T> keys, System.Func<T, ulong>! hash) -> void
+Genbox.FastFilter.Burr8Filter<T>.Contains(T key) -> bool
+Genbox.FastFilter.Burr8Filter<T>.GetMemoryUsage() -> ulong
+Genbox.FastFilter.Ribbon8Filter<T>
+Genbox.FastFilter.Ribbon8Filter<T>.Contains(T key) -> bool
+Genbox.FastFilter.Ribbon8Filter<T>.GetMemoryUsage() -> ulong
+Genbox.FastFilter.Ribbon8Filter<T>.Ribbon8Filter(System.ReadOnlySpan<T> keys, System.Func<T, ulong>! hash) -> void
+Genbox.FastFilter.VFilter<T>
+Genbox.FastFilter.VFilter<T>.Contains(T key) -> bool
+Genbox.FastFilter.VFilter<T>.GetMemoryUsage() -> ulong
+Genbox.FastFilter.VFilter<T>.VFilter(System.ReadOnlySpan<T> keys, System.Func<T, ulong>! hash) -> void
+Genbox.FastFilter.Xor8Filter<T>
+Genbox.FastFilter.Xor8Filter<T>.Contains(T key) -> bool
+Genbox.FastFilter.Xor8Filter<T>.GetMemoryUsage() -> ulong
+Genbox.FastFilter.Xor8Filter<T>.Xor8Filter(System.ReadOnlySpan<T> keys, System.Func<T, ulong>! hash) -> void
+Genbox.FastFilter.Zor8Filter<T>
+Genbox.FastFilter.Zor8Filter<T>.Contains(T key) -> bool
+Genbox.FastFilter.Zor8Filter<T>.GetMemoryUsage() -> ulong
+Genbox.FastFilter.Zor8Filter<T>.Zor8Filter(System.ReadOnlySpan<T> keys, System.Func<T, ulong>! hash) -> void
+override Genbox.FastFilter.BinaryFuseFilter<T, T2>.ToString() -> string!
+override Genbox.FastFilter.BlockedBloomFilter<T>.ToString() -> string!
+override Genbox.FastFilter.BloomFilter<T>.ToString() -> string!
+override Genbox.FastFilter.Burr8Filter<T>.ToString() -> string!
+override Genbox.FastFilter.Ribbon8Filter<T>.ToString() -> string!
+override Genbox.FastFilter.VFilter<T>.ToString() -> string!
+override Genbox.FastFilter.Xor8Filter<T>.ToString() -> string!
+override Genbox.FastFilter.Zor8Filter<T>.ToString() -> string!
